@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="RTL">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد الاضحي</title>
+    <style>
+        *{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body{
+            background-color: #ffffff;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+            height: 100vh;
+            margin: 0;
+        }
+        .middle{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .middle h1{
+            font-size: 4rem;
+            color: #000000;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .middle img{
+            width: 300px;
+            height: auto;
+            margin-top: 20px;
+        }
+        .footer{
+            text-align: center;
+            color: #000000;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            direction: rtl;
+        }
+        .footer h1{
+            font-size: 2rem;
+            margin-top: 10px;
+            background: rgba(0, 195, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 100px;
+        }
+        .footer h3{
+            font-size: 2rem;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <h3>Made by <span>Noureldin Mahmoud</span></h3>
+    <div class="middle">
+        <h1>عيد أضحي مبارك</h1>
+        <img class="_7_i_XA" crossorigin="anonymous" draggable="false" alt="Eid al Adha Sheep" src="https://media-public.canva.com/_M1S4/MAFl0I_M1S4/1/t.png">
+    </div>
+    <div class="footer">
+        <h3>متبقي علي صلاه عيد الاضحي</h3>
+        <h1 id="countdown"></h1>
+    </div>
+ <script>
+  // Set the date we're counting down to
+    var countDownDate = new Date("27 may 2026 06:21:00").getTime();
+
+    // Update the count down every 1 second
+    var x = setInterval(function() {
+
+      // Get today's date and time
+      var now = new Date().getTime();
+
+      // Find the distance between now and the count down date
+      var distance = countDownDate - now;
+
+      // Time calculations for days, hours, minutes and seconds
+      var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Convert numbers to Arabic-Indic digits and use proper Arabic unit forms
+            function toArabicDigits(n){
+                return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.charAt(d); });
+            }
+
+            function arabicUnit(n, singular, dual, plural){
+                // return HTML string with non-breaking space between number and unit
+                if(n === 0) return toArabicDigits(n) + '&nbsp;' + plural;
+                if(n === 1) return toArabicDigits(n) + '&nbsp;' + singular;
+                if(n === 2) return toArabicDigits(n) + '&nbsp;' + dual;
+                if(n >= 3 && n <= 10) return toArabicDigits(n) + '&nbsp;' + plural;
+                return toArabicDigits(n) + '&nbsp;' + singular;
+            }
+
+            var daysText = arabicUnit(days, 'يوم', 'يومان', 'أيام');
+            var hoursText = arabicUnit(hours, 'ساعة', 'ساعتان', 'ساعات');
+            var minutesText = arabicUnit(minutes, 'دقيقه', 'دقيقتان', 'دقايق');
+            var secondsText = arabicUnit(seconds, 'ثانيه', 'ثانيتان', 'ثواني');
+
+            // build HTML with styled parts and consistent Arabic 'و' separators
+            var html = '<span class="time-part">' + daysText + '</span>'
+                     + ' <span class="sep">و</span> '
+                     + '<span class="time-part">' + hoursText + '</span>'
+                     + ' <span class="sep">و</span> '
+                     + '<span class="time-part">' + minutesText + '</span>'
+                     + ' <span class="sep">و</span> '
+                     + '<span class="time-part">' + secondsText + '</span>';
+
+            document.getElementById("countdown").innerHTML = html;
+
+            // If the count down is over, write some Arabic text
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "انتهى الوقت";
+            }
+    }, 1000);
+ </script>
+</body>
+</html>
